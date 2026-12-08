@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  createAndroidAppJsonLd,
   createAudioJsonLd,
   createBreadcrumbJsonLd,
   createEventJsonLd,
@@ -230,5 +231,20 @@ describe("getAuthorPerson", () => {
     expect(getAuthorPerson("Mufti")).toBeUndefined();
     expect(getAuthorPerson("  ")).toBeUndefined();
     expect(getAuthorPerson(null)).toBeUndefined();
+  });
+});
+
+describe("createAndroidAppJsonLd", () => {
+  it("describes the Android app with its Google Play link and the downloads page", () => {
+    const playStoreUrl = "https://play.google.com/store/apps/details?id=test";
+
+    const jsonLd = createAndroidAppJsonLd(playStoreUrl);
+
+    expect(jsonLd).toMatchObject({
+      "@type": "MobileApplication",
+      url: "https://ulama-moris.org/downloads",
+      operatingSystem: "Android",
+      installUrl: playStoreUrl,
+    });
   });
 });

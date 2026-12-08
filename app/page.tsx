@@ -1,24 +1,32 @@
-import { Hero } from "@/components/hero"
 import { AudioList } from "@/components/audio-list"
 import { getBayaansWithPagination, type Local } from "@/services/bayaans/bayaan.service";
 import { AudioProvider } from '@/contexts/audio-context';
 import { Suspense } from "react";
 import { parseDateParam, parsePageParam } from "@/lib/search-params";
 import { BayaanListSkeleton } from "@/components/skeletons/bayaan-list-skeleton";
+import { Hero } from "@/components/hero";
+import { AndroidAppButton } from "@/components/android-app-button";
+import { PLAY_STORE_URL } from "@/lib/mobile-app/app-links";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
 
-// The hero and the skeleton need no request data, so they are prerendered into the
-// static shell. The lecture list depends on the URL query, so it streams in per request.
+// The hero and the skeleton need no request data, so they are prerendered into the static
+// shell. The lecture list depends on the URL query, so it streams in per request.
 export default function Home({
   searchParams
 }: {
   searchParams: SearchParams
 }) {
+  // The "Get the Android app" button only shows once the app is on Google Play.
+  let androidAppButton = null
+  if (PLAY_STORE_URL !== null) {
+    androidAppButton = <AndroidAppButton playStoreUrl={PLAY_STORE_URL} />
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <main>
-        <Hero />
+        <Hero secondaryAction={androidAppButton} />
         <Suspense fallback={<BayaanListSkeleton />}>
           <LectureListSection searchParams={searchParams} />
         </Suspense>

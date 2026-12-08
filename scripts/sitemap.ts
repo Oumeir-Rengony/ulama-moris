@@ -9,6 +9,7 @@ import {
    getAudioSitemapItems,
    getEventSitemapEntries,
 } from "./sitemap-builder";
+import { PLAY_STORE_URL } from "../lib/mobile-app/app-links";
 
 loadEnvConfig(process.cwd());
 
@@ -23,7 +24,7 @@ async function generateSitemap() {
       const audioItems = await getAudioSitemapItems();
       const events = await getEventSitemapEntries(now);
 
-      const urls = createSitemapUrls(domain, audioItems, events, now);
+      const urls = createSitemapUrls(domain, audioItems, events, now, PLAY_STORE_URL !== null);
       const xml = buildSitemapXml(urls);
 
       fs.writeFileSync(filePath, xml, {

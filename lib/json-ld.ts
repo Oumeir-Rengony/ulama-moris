@@ -1,4 +1,4 @@
-import type { AudioObject, BreadcrumbList, Event, ListItem, Person, Place, WithContext } from "schema-dts";
+import type { AudioObject, BreadcrumbList, Event, ListItem, MobileApplication, Person, Place, WithContext } from "schema-dts";
 import {
   getBayaanEvent,
   getEventPath,
@@ -230,4 +230,21 @@ export function getEventBreadcrumbSteps(event: { title: string; slug: string }):
     { name: "Events", path: "/events" },
     { name: event.title, path: getEventPath(event.slug) },
   ];
+}
+
+// The Android app, for the /downloads page. Price and rating are left out on purpose: we only
+// state what we know.
+export function createAndroidAppJsonLd(playStoreUrl: string): WithContext<MobileApplication> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "@id": getAbsoluteUrl("/downloads"),
+    url: getAbsoluteUrl("/downloads"),
+    name: "Ulama Moris",
+    description: "Islamic lectures (bayaans) from the ulama of Mauritius, on your Android phone.",
+    operatingSystem: "Android",
+    applicationCategory: "EducationalApplication",
+    installUrl: playStoreUrl,
+    inLanguage: "mfe",
+  };
 }

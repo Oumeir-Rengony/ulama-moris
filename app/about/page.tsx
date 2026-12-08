@@ -1,4 +1,6 @@
+import Link from "next/link"
 import { Header } from "@/components/header"
+import { PLAY_STORE_URL } from "@/lib/mobile-app/app-links"
 import { BookOpen, Users, Mic, Globe, Heart, Mail } from "lucide-react"
 
 export default function AboutPage() {
@@ -51,6 +53,16 @@ export default function AboutPage() {
                   your understanding of the Quran and Hadith, or simply want to listen 
                   to inspiring reminders, Ulama Moris is here to serve you.
                 </p>
+                {/* The downloads page only exists once the app is on Google Play. */}
+                {PLAY_STORE_URL !== null && (
+                  <p className="mt-4 leading-relaxed text-muted-foreground">
+                    You can also listen on your Android phone with the{" "}
+                    <Link href="/downloads" prefetch={false} className="font-medium text-primary underline-offset-4 hover:underline">
+                      Ulama Moris app
+                    </Link>
+                    .
+                  </p>
+                )}
               </div>
               
               <div className="grid grid-cols-2 gap-4">

@@ -2,10 +2,18 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { usePathname } from "next/navigation";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/header";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
+
+// Each test can set the Play Store URL: the Downloads link only shows while it is set.
+const appLinks = vi.hoisted(() => ({ playStoreUrl: null as string | null }));
+vi.mock("@/lib/mobile-app/app-links", () => ({
+  get PLAY_STORE_URL() {
+    return appLinks.playStoreUrl;
+  },
+}));
 
 const mockedUsePathname = vi.mocked(usePathname);
 
@@ -23,12 +31,17 @@ function getCurrentPageLinkNames(): string[] {
 }
 
 describe("Header", () => {
+  beforeEach(() => {
+    appLinks.playStoreUrl = "https://play.google.com/store/apps/details?id=test";
+  });
+
   it.each([
     { pathname: "/", currentLink: "Home" },
     { pathname: "/audio/some-lecture", currentLink: "Home" },
     { pathname: "/events", currentLink: "Events" },
     { pathname: "/events/seerah-week", currentLink: "Events" },
     { pathname: "/about", currentLink: "About" },
+    { pathname: "/downloads", currentLink: "Downloads" },
   ])("marks $currentLink as the current page on $pathname", ({ pathname, currentLink }) => {
     mockedUsePathname.mockReturnValue(pathname);
 
@@ -43,6 +56,23 @@ describe("Header", () => {
     render(<Header />);
 
     expect(getCurrentPageLinkNames()).toEqual([]);
+  });
+
+  it("links to the downloads page while the app is on Google Play", () => {
+    mockedUsePathname.mockReturnValue("/");
+
+    render(<Header />);
+
+    expect(screen.getByRole("link", { name: "Downloads" })).toHaveAttribute("href", "/downloads");
+  });
+
+  it("hides the downloads link while the app is not on Google Play", () => {
+    appLinks.playStoreUrl = null;
+    mockedUsePathname.mockReturnValue("/");
+
+    render(<Header />);
+
+    expect(screen.queryByRole("link", { name: "Downloads" })).not.toBeInTheDocument();
   });
 
   it("opens and closes the mobile menu", async () => {

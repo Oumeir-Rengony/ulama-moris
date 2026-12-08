@@ -139,6 +139,7 @@ export function createSitemapUrls(
    audioItems: AudioSitemapItem[],
    events: EventSitemapEntry[],
    now: string,
+   includeDownloadsPage: boolean,
 ): SitemapUrl[] {
    const urls: SitemapUrl[] = [
       {
@@ -171,6 +172,16 @@ export function createSitemapUrls(
          lastModified: event.lastModified,
          changeFrequency: 'monthly',
          priority: '0.8',
+      });
+   }
+
+   // /downloads only exists once the app is on Google Play.
+   if (includeDownloadsPage) {
+      urls.push({
+         loc: `${domain}/downloads`,
+         lastModified: now,
+         changeFrequency: 'monthly',
+         priority: '0.7',
       });
    }
 

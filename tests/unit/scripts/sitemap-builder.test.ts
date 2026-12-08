@@ -186,7 +186,7 @@ describe("createSitemapUrls", () => {
    ];
 
    it("lists the home page, audio pages, the events page and each event page in order", () => {
-      const urls = createSitemapUrls(DOMAIN, audioItems, events, NOW);
+      const urls = createSitemapUrls(DOMAIN, audioItems, events, NOW, false);
       const locations = urls.map((url) => url.loc);
 
       expect(locations).toEqual([
@@ -199,8 +199,15 @@ describe("createSitemapUrls", () => {
       ]);
    });
 
+   it("adds the downloads page last when the app is on Google Play", () => {
+      const urls = createSitemapUrls(DOMAIN, audioItems, events, NOW, true);
+      const lastUrl = urls[urls.length - 1];
+
+      expect(lastUrl.loc).toBe(`${DOMAIN}/downloads`);
+   });
+
    it("dates the events page by its most recently updated event", () => {
-      const urls = createSitemapUrls(DOMAIN, audioItems, events, NOW);
+      const urls = createSitemapUrls(DOMAIN, audioItems, events, NOW, false);
       const eventsPage = urls.find((url) => url.loc === `${DOMAIN}/events`);
 
       expect(eventsPage).toEqual({
@@ -212,14 +219,14 @@ describe("createSitemapUrls", () => {
    });
 
    it("uses the current time for audio pages without a publish date", () => {
-      const urls = createSitemapUrls(DOMAIN, audioItems, events, NOW);
+      const urls = createSitemapUrls(DOMAIN, audioItems, events, NOW, false);
       const audioPage = urls.find((url) => url.loc === `${DOMAIN}/audio/no-publish-date`);
 
       expect(audioPage?.lastModified).toBe(NOW);
    });
 
    it("still lists the events page when there are no events", () => {
-      const urls = createSitemapUrls(DOMAIN, [], [], NOW);
+      const urls = createSitemapUrls(DOMAIN, [], [], NOW, false);
 
       expect(urls).toEqual([
          { loc: DOMAIN, lastModified: NOW, changeFrequency: "monthly", priority: "1.0" },

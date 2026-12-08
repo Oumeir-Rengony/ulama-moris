@@ -1,7 +1,9 @@
-import { Mic2, Sparkles, Users } from "lucide-react"
-import Link from "next/link"
+import type { ReactNode } from "react"
+import { Sparkles } from "lucide-react"
 
-export function Hero() {
+// `secondaryAction` sits next to the "Start Listening" button. The home page puts the
+// "Get the Android app" button there.
+export function Hero({ secondaryAction }: { secondaryAction?: ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-background pb-16 pt-12 sm:pb-20 sm:pt-16">
       {/* Background decoration */}
@@ -34,34 +36,10 @@ export function Hero() {
             <a href="#lectures" className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 sm:w-auto">
               Start Listening
             </a>
+            {secondaryAction}
             {/* <button className="flex w-full items-center justify-center gap-2 rounded-full border border-border bg-card px-8 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary sm:w-auto">
               Browse Categories
             </button> */}
-          </div>
-
-          {/* Stats */}
-          <div className="mt-12 grid grid-cols-3 gap-8 border-t border-border pt-8">
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-1.5 text-primary">
-                <Mic2 className="h-5 w-5" />
-                <span className="text-2xl font-bold">100+</span>
-              </div>
-              <p className="mt-1 text-sm text-muted-foreground">Audio</p>
-            </div>
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-1.5 text-primary">
-                <Users className="h-5 w-5" />
-                <span className="text-2xl font-bold">10+</span>
-              </div>
-              <p className="mt-1 text-sm text-muted-foreground">Creators</p>
-            </div>
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-1.5 text-primary">
-                <Sparkles className="h-5 w-5" />
-                <span className="text-2xl font-bold">10+</span>
-              </div>
-              <p className="mt-1 text-sm text-muted-foreground">Categories</p>
-            </div>
           </div>
         </div>
       </div>

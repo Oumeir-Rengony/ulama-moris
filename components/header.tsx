@@ -3,6 +3,7 @@
 import { Mail, Menu, X } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
+import { PLAY_STORE_URL } from "@/lib/mobile-app/app-links"
 
 const desktopLinkClassName = "text-sm font-medium transition-colors"
 const desktopActiveClassName = "text-foreground hover:text-primary"
@@ -26,11 +27,16 @@ export function HeaderView({ currentPath }: { currentPath: string | null }) {
   let isHomeActive = false
   let isEventsActive = false
   let isAboutActive = false
+  let isDownloadsActive = false
   if (currentPath !== null) {
     isHomeActive = currentPath === "/" || currentPath.startsWith("/audio")
     isEventsActive = currentPath.startsWith("/events")
     isAboutActive = currentPath.startsWith("/about")
+    isDownloadsActive = currentPath.startsWith("/downloads")
   }
+
+  // The downloads page only exists once the app is on Google Play.
+  const showDownloadsLink = PLAY_STORE_URL !== null
 
   function getDesktopLinkClassName(isActive: boolean) {
     if (isActive) {
@@ -96,6 +102,15 @@ export function HeaderView({ currentPath }: { currentPath: string | null }) {
           >
             About
           </a>
+          {showDownloadsLink && (
+            <a
+              href="/downloads"
+              aria-current={isDownloadsActive ? "page" : undefined}
+              className={getDesktopLinkClassName(isDownloadsActive)}
+            >
+              Downloads
+            </a>
+          )}
         </nav>
 
         {/* CTA & Mobile Menu */}
@@ -139,7 +154,12 @@ export function HeaderView({ currentPath }: { currentPath: string | null }) {
             <a href="/about" aria-current={isAboutActive ? "page" : undefined} className={getMobileLinkClassName(isAboutActive)}>
               About
             </a>
-            <a 
+            {showDownloadsLink && (
+              <a href="/downloads" aria-current={isDownloadsActive ? "page" : undefined} className={getMobileLinkClassName(isDownloadsActive)}>
+                Downloads
+              </a>
+            )}
+            <a
               href="https://www.mufti.mu"
               target="_blank"
               className="mt-2 flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
