@@ -32,13 +32,14 @@ app/                      Next.js App Router pages
   api/v1/                 Mobile app API (see below)
   api/webhook/revalidate/ Contentful webhook: clears the cache
   api/download/           Proxies an audio download from *.ctfassets.net only
+  .well-known/            apple-app-site-association, assetlinks.json: let the mobile app open /audio/* links
 services/
   apollo/apollo.service.ts  ExecuteQuery: the single entry point to Contentful GraphQL
   bayaans/                  Bayaan and event queries (bayaan.service.ts, event.service.ts, query/)
   articles/
 lib/
   events.ts               Event summaries: dates, durations, year groups (pure, unit tested)
-  mobile-app/             Shapes and helpers for /api/v1 only
+  mobile-app/             Shapes and helpers for /api/v1, plus app-links.ts (the app's IDs, store URLs)
   search-params.ts        Safe parsing of page/date query params
   cache.ts                CONTENTFUL_CACHE_TAG
 components/, contexts/audio-context.tsx, hooks/
@@ -47,6 +48,15 @@ scripts/sitemap.ts        Runs before every build (prebuild)
 docs/                     Longer docs, including api-v1.md
 tests/, e2e/, e2e-production/
 ```
+
+## Mobile app links and sharing
+
+The app shares a lecture as `https://www.ulama-moris.org/audio/<slug>`. With the app installed, that link opens the app (Universal Links on iOS, App Links on Android); otherwise this site's lecture page, whose `opengraph-image` and metadata make the preview card in WhatsApp, Notes and so on.
+
+- **Keep `/audio/<slug>` stable.** Installed apps claim that path and turn it into their player. Renaming it breaks every shared link and every installed app's link handling.
+- **The `.well-known` files must answer on `www.ulama-moris.org` with no redirect**, as JSON. iOS and Android fetch them from that exact URL and never follow redirects.
+- **`lib/mobile-app/app-links.ts`** holds the app's IDs (Apple team ID, Android signing fingerprints) and store URLs. While a value is null its feature is off: the file answers 404, the "Get the app" banner (`components/app-install-banner.tsx`, on lecture pages) stays hidden.
+- **The path list (`/audio/*`) must match the app's `app.json`** (`intentFilters` `pathPrefix`) and its `+native-intent.tsx`.
 
 ## Data and caching
 

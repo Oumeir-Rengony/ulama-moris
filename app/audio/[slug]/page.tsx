@@ -23,6 +23,7 @@ import { getBayaanEvent, getEventPath } from "@/lib/events"
 import { createAudioJsonLd, createBreadcrumbJsonLd, getAudioBreadcrumbSteps } from "@/lib/json-ld"
 import { JsonLdScript } from "@/components/json-ld-script"
 import { RelatedLectureListSkeleton } from "@/components/skeletons/related-lecture-skeleton"
+import { AppInstallBanner } from "@/components/app-install-banner"
 
 // Return a list of `params` to populate the [slug] dynamic segment
 // export async function generateStaticParams() {
@@ -173,6 +174,8 @@ export default async function AudioDetailPage({
       <JsonLdScript data={createBreadcrumbJsonLd(getAudioBreadcrumbSteps(data))} />
 
       <main className="mx-auto max-w-4xl px-4 py-8">
+        <AppInstallBanner />
+
         {/* Back Button */}
         <Link
           prefetch={false}
