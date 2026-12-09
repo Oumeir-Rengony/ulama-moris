@@ -17,7 +17,7 @@ describe("GET /.well-known files", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("application/json");
     const assetLinks = await response.json();
-    expect(assetLinks[0].target.package_name).toBe("com.oumexpo.ulamamorisapp");
+    expect(assetLinks[0].target.package_name).toBe("com.fikrlabs.ulamamoris");
     expect(assetLinks[0].target.sha256_cert_fingerprints).toHaveLength(1);
   });
 });

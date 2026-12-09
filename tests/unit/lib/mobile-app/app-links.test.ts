@@ -15,7 +15,7 @@ const DESKTOP_USER_AGENT =
 
 const BOTH_STORES = {
   appStoreUrl: "https://apps.apple.com/app/id123",
-  playStoreUrl: "https://play.google.com/store/apps/details?id=com.oumexpo.ulamamorisapp",
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.fikrlabs.ulamamoris",
 };
 
 describe("buildAppleAppSiteAssociation", () => {

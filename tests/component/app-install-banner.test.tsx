@@ -9,7 +9,7 @@ vi.mock("@/lib/mobile-app/app-links", async (importOriginal) => {
   return {
     ...original,
     APP_STORE_URL: null,
-    PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.oumexpo.ulamamorisapp",
+    PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.fikrlabs.ulamamoris",
   };
 });
 
@@ -29,7 +29,7 @@ describe("AppInstallBanner", () => {
     render(<AppInstallBanner />);
 
     const storeLink = await screen.findByRole("link", { name: "Get it on Google Play" });
-    expect(storeLink).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.oumexpo.ulamamorisapp");
+    expect(storeLink).toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.fikrlabs.ulamamoris");
     expect(screen.getByText(/open the link you were sent again/)).toBeInTheDocument();
   });
 

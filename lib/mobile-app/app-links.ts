@@ -5,7 +5,7 @@
 // is still null switches its feature off: the file answers 404, or the banner hides that store.
 
 // The bundle identifier / package name in the app's app.json.
-export const APP_BUNDLE_ID = "com.oumexpo.ulamamorisapp";
+export const APP_BUNDLE_ID = "com.fikrlabs.ulamamoris";
 
 // From the Apple Developer account (Membership details), e.g. "QQ57RJ5UTD".
 export const APPLE_TEAM_ID: string | null = null;
