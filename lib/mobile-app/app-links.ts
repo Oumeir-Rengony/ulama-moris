@@ -14,7 +14,7 @@ export const APPLE_TEAM_ID: string | null = null;
 // Add the Play Store's app signing key here too once the app is on Google Play.
 export const ANDROID_SHA256_FINGERPRINTS: string[] = [
   // EAS upload keystore (signs the development and preview builds).
-  "17:B4:98:27:92:97:CA:7A:FB:D5:19:49:5F:6D:28:58:A6:55:7A:64:E6:68:3F:EF:8A:60:13:7D:97:74:97:95",
+  "C8:D2:24:2C:DF:82:93:60:C9:25:53:2C:48:CA:E4:36:09:18:78:A8:51:30:8F:B9:23:8B:BA:04:46:E2:16:E8",
 ];
 
 // Store pages. Null until the app is published there.
