@@ -31,7 +31,7 @@ app/                      Next.js App Router pages
   articles/, about/, og-preview/
   api/v1/                 Mobile app API (see below)
   api/webhook/revalidate/ Contentful webhook: clears the cache
-  api/download/           Proxies an audio download from *.ctfassets.net only
+  api/download/           Streams an audio download from our Contentful space. POST only, so crawlers can't trigger it
   .well-known/            apple-app-site-association, assetlinks.json: let the mobile app open /audio/* links
 services/
   apollo/apollo.service.ts  ExecuteQuery: the single entry point to Contentful GraphQL

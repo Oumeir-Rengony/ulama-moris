@@ -230,7 +230,7 @@ export default async function AudioDetailPage({
             <AudioDetailPlayer 
               id={data?.sys?.id} 
               audioSrc={data?.audio?.url}
-              downloadSrc={`/api/download?url=${data?.audio?.url}?t=${data?.audio?.sys?.publishedAt}&tag=audio:${data.audio?.sys?.id}`} 
+              downloadUrl={data?.audio?.url}
               duration={data?.duration} 
               title={data?.title}
             />

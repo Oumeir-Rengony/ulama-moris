@@ -118,7 +118,7 @@ export default async function EventPage({ params, searchParams }: EventPageProps
                   duration={item.duration}
                   date={item.date}
                   audioSrc={`${item.audio?.url}?t=${item.audio?.sys?.publishedAt}&tag=audio:${item.audio?.sys?.id}`}
-                  downloadSrc={`/api/download?url=${item.audio?.url}?t=${item.audio?.sys?.publishedAt}&tag=audio:${item.audio?.sys?.id}`}
+                  downloadUrl={item.audio?.url}
                   category={item.category}
                   whatsAppLink={`whatsapp://send?text=${siteUrl}/audio/${item.slug}`}
                 />

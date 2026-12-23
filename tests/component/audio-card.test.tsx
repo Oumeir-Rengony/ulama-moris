@@ -25,7 +25,7 @@ function renderCard(overrides: Partial<AudioCardProps> = {}) {
     duration: "24:53",
     date: "2026-10-30T00:00:00.000+04:00",
     audioSrc: "https://assets.ctfassets.net/audio.mp4",
-    downloadSrc: "/api/download?url=https://assets.ctfassets.net/audio.mp4",
+    downloadUrl: "https://assets.ctfassets.net/audio.mp4",
     category: ["Finance"] as unknown as AudioCardProps["category"],
     whatsAppLink: "whatsapp://send?text=https://ulama-moris.org/audio/mauritius-islamic-finance-hub",
     ...overrides,
@@ -50,13 +50,16 @@ describe("AudioCard", () => {
     expect(screen.getByTestId("audio-player")).toBeInTheDocument();
   });
 
-  it("points Download and Share at the given links", () => {
+  it("downloads the given file and shares the given link", () => {
     renderCard();
 
-    expect(screen.getByRole("link", { name: /Download/ })).toHaveAttribute(
-      "href",
-      "/api/download?url=https://assets.ctfassets.net/audio.mp4"
-    );
+    const downloadButton = screen.getByRole("button", { name: /Download/ });
+    const form = downloadButton.closest("form")!;
+    expect(form).toHaveAttribute("method", "post");
+    expect(form).toHaveAttribute("action", "/api/download");
+    expect(form).toHaveFormValues({ url: "https://assets.ctfassets.net/audio.mp4" });
+    // No link for crawlers to follow.
+    expect(screen.queryByRole("link", { name: /Download/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Share/ })).toHaveAttribute(
       "href",
       "whatsapp://send?text=https://ulama-moris.org/audio/mauritius-islamic-finance-hub"
@@ -67,15 +70,21 @@ describe("AudioCard", () => {
     const user = userEvent.setup();
     renderCard();
 
-    const downloadLink = screen.getByRole("link", { name: /Download/ });
-    // jsdom cannot follow a download link; stop the navigation and keep the click handler.
-    downloadLink.addEventListener("click", (event) => event.preventDefault());
-    await user.click(downloadLink);
+    const downloadButton = screen.getByRole("button", { name: /Download/ });
+    // jsdom cannot submit a form; stop the submission and keep the submit handler.
+    downloadButton.closest("form")!.addEventListener("submit", (event) => event.preventDefault());
+    await user.click(downloadButton);
 
     expect(toast).toHaveBeenCalledWith(
       "Mauritius - Islamic Finance Hub",
       expect.objectContaining({ description: "Download started. Check your download folder" })
     );
+  });
+
+  it("disables the download when the lecture has no file", () => {
+    renderCard({ downloadUrl: undefined });
+
+    expect(screen.getByRole("button", { name: /Download/ })).toBeDisabled();
   });
 
   it("shows a pill for each category", () => {

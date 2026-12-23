@@ -53,7 +53,7 @@ function renderPlayer() {
     <AudioDetailPlayer
       id={LECTURE_ID}
       audioSrc={AUDIO_URL}
-      downloadSrc={`/api/download?url=${AUDIO_URL}`}
+      downloadUrl={AUDIO_URL}
       duration="24:53"
       title="Mauritius - Islamic Finance Hub"
     />
@@ -134,12 +134,15 @@ describe("AudioDetailPlayer", () => {
     const user = userEvent.setup();
     renderPlayer();
 
-    const downloadLink = screen.getByRole("link", { name: /Download Audio/ });
-    expect(downloadLink).toHaveAttribute("href", `/api/download?url=${AUDIO_URL}`);
+    const downloadButton = screen.getByRole("button", { name: /Download Audio/ });
+    const form = downloadButton.closest("form")!;
+    expect(form).toHaveAttribute("method", "post");
+    expect(form).toHaveAttribute("action", "/api/download");
+    expect(form).toHaveFormValues({ url: AUDIO_URL });
 
-    // jsdom cannot follow a download link; stop the navigation and keep the click handler.
-    downloadLink.addEventListener("click", (event) => event.preventDefault());
-    await user.click(downloadLink);
+    // jsdom cannot submit a form; stop the submission and keep the submit handler.
+    form.addEventListener("submit", (event) => event.preventDefault());
+    await user.click(downloadButton);
 
     expect(toast).toHaveBeenCalledWith(
       "Mauritius - Islamic Finance Hub",
