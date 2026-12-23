@@ -190,7 +190,7 @@ export function AudioList({
                 duration={item?.duration}
                 date={item.date}
                 audioSrc={`${item?.audio?.url}?t=${item?.audio?.sys?.publishedAt}&tag=audio:${item.audio?.sys?.id}`}
-                downloadSrc={`/api/download?url=${item.audio?.url}?t=${item?.audio?.sys?.publishedAt}&tag=audio:${item.audio?.sys?.id}`}
+                downloadUrl={item.audio?.url}
                 category={item.category}
                 whatsAppLink={`whatsapp://send?text=${process.env.NEXT_PUBLIC_SITE_URL}/audio/${item?.slug}`}
               />

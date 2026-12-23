@@ -3,6 +3,7 @@
 
 import { MapPin, Calendar, User, Download } from "lucide-react"
 import { AudioCardPlayer } from "./audio-player"
+import { DownloadForm } from "./download-form"
 import Link from "next/link"
 import dayjs from "dayjs"
 import { arrayify, cleanDescription, cn, toTitleCase } from "@/lib/utils"
@@ -21,7 +22,7 @@ interface AudioCardProps {
   duration: string;
   date: string
   audioSrc: string
-  downloadSrc?: string
+  downloadUrl?: string
   category: "local" | "international"
   whatsAppLink?: string;
 }
@@ -37,7 +38,7 @@ export function AudioCard({
   duration,
   date,
   audioSrc,
-  downloadSrc,
+  downloadUrl,
   category,
   whatsAppLink
 }: AudioCardProps) {
@@ -124,16 +125,14 @@ export function AudioCard({
 
 
       <div className="flex justify-end gap-2 border-t border-border bg-secondary/30 px-5 py-2.5">
-        <a
-          href={downloadSrc}
-          className="flex items-center gap-1.5 text-green-700 bg-green-50 p-1.5 rounded-lg hover:bg-green-100 transition-colors"
-          title="Download Audio"
-          download
-          onClick={showToast}
+        <DownloadForm
+          fileUrl={downloadUrl}
+          onDownload={showToast}
+          className="flex items-center gap-1.5 text-green-700 bg-green-50 p-1.5 rounded-lg hover:bg-green-100 transition-colors cursor-pointer"
         >
           <Download className="h-4 w-4" />
           <p className="text-xs font-bold tracking-wider">Download <span className="sr-only">{title}</span></p>
-        </a>
+        </DownloadForm>
         <Link prefetch={false} href={whatsAppLink || "#"} className="flex items-center gap-1.5 text-green-700 bg-green-50 p-1.5 rounded-lg hover:bg-green-100 transition-colors" title="Share on WhatsApp">
           <WhatsApp />
           <p className="text-xs font-bold tracking-wider">Share <span className="sr-only">{title}</span></p>

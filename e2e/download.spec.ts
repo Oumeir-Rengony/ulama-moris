@@ -1,24 +1,21 @@
 import { expect, test } from "@playwright/test";
 
-test("a lecture downloads through /api/download as an attachment", async ({ page }) => {
+test("a lecture downloads through the Download button as an attachment", async ({ page }) => {
   await page.goto("/");
-  const downloadLink = page.locator("#audio-list article").first().getByRole("link", { name: /Download/ });
-  const href = await downloadLink.getAttribute("href");
+  const card = page.locator("#audio-list article").first();
+  await expect(card.locator('input[name="url"]')).toHaveValue(/^https:\/\/[^/]*ctfassets\.net\//);
 
-  expect(href).toMatch(/^\/api\/download\?url=https:\/\/[^/]*ctfassets\.net\//);
+  const downloadStarted = page.waitForEvent("download");
+  await card.getByRole("button", { name: /Download/ }).click();
+  const download = await downloadStarted;
 
-  // Read only the response headers, then stop: lecture files are tens of megabytes.
-  const response = await page.evaluate(async (downloadHref) => {
-    const controller = new AbortController();
-    const result = await fetch(downloadHref, { signal: controller.signal });
-    const headers = {
-      status: result.status,
-      contentDisposition: result.headers.get("content-disposition"),
-    };
-    controller.abort();
-    return headers;
-  }, href!);
+  expect(download.suggestedFilename()).not.toBe("");
+  // Lecture files are tens of megabytes; the start of the download is enough.
+  await download.cancel();
+});
 
-  expect(response.status).toBe(200);
-  expect(response.contentDisposition).toMatch(/^attachment; filename=".+"$/);
+test("following an old download link is refused", async ({ request }) => {
+  const response = await request.get("/api/download?url=https://assets.ctfassets.net/n7lbwg9xm90s/a/b/c.mp4");
+
+  expect(response.status()).toBe(405);
 });

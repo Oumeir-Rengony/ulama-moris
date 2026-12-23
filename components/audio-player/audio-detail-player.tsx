@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { AudioPlayer } from "./audio-player"
+import { DownloadForm } from "@/components/download-form"
 import { Download, Disc3 } from "lucide-react"
 import { toast } from "sonner";
 
@@ -9,11 +10,11 @@ interface AudioDetailPlayerProps {
   id: string;
   duration: string;
   audioSrc: string;
-  downloadSrc?: string;
+  downloadUrl?: string;
   title: string;
 }
 
-export function AudioDetailPlayer({ id, audioSrc, downloadSrc, duration, title }: AudioDetailPlayerProps) {  
+export function AudioDetailPlayer({ id, audioSrc, downloadUrl, duration, title }: AudioDetailPlayerProps) {  
 
   const showToast = () => {
     toast(title, {
@@ -97,16 +98,15 @@ export function AudioDetailPlayer({ id, audioSrc, downloadSrc, duration, title }
           />
         </AudioPlayer.Controls>
 
-        {/* Download Link */}
-        <a
-          href={downloadSrc}
-          download 
-          className="mt-8 flex items-center justify-center gap-2 text-white/70 hover:text-white transition-colors"
-          onClick={showToast}
+        {/* Download Button */}
+        <DownloadForm
+          fileUrl={downloadUrl}
+          onDownload={showToast}
+          className="mt-8 flex w-full items-center justify-center gap-2 text-white/70 hover:text-white transition-colors cursor-pointer"
         >
           <Download className="h-4 w-4" />
           <p className="text-xs font-medium">Download Audio <span className="sr-only">{title}</span></p>
-        </a>
+        </DownloadForm>
       </div>
     </AudioPlayer.Root>
   )
